@@ -164,3 +164,61 @@ def admin_menu():
         else:
             print("Invalid choice")
 
+    print("\n========== CUSTOMER REGISTRATION ==========")
+
+    name = input("Enter your name: ").strip()
+    email = input("Enter your email: ").strip().lower()
+    phone = input("Enter your phone number: ").strip()
+
+    if not name or not email or not phone:
+        print("All fields are required")
+        return
+
+    for customer in customers:
+        if customer.email.lower() == email:
+            print("A customer with this email already exists")
+            return
+
+    customer = Customer(name, email, phone)
+
+    customers.append(customer)
+
+    print("registered successfully")
+
+def register_provider():
+    print("\n========== PROVIDER REGISTRATION ==========")
+
+    name = input("Enter your name: ").strip()
+    email = input("Enter your email: ").strip().lower()
+    phone = input("Enter your phone number: ").strip()
+    location = input("Enter your location: ").strip()
+
+    if not name or not email or not phone or not location:
+        print("All fields are required")
+        return
+
+    for provider in providers:
+        if provider.email.lower() == email:
+            print("A provider with this email already exists")
+            return
+
+    provider = ServiceProvider(name, email, phone, location)
+
+    providers.append(provider)
+
+    print("Service provider registered successfully")
+
+
+def add_service_category():
+    print("\n========== ADD SERVICE CATEGORY ==========")
+
+    name = input("Enter service name: ").strip()
+    description = input("Enter service description: ").strip()
+
+    if not name or not description:
+        print("All fields are required")
+        return
+
+    service = Service(name, description)
+
+    admin.add_service_category(services, service)
