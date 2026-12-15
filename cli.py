@@ -6,6 +6,13 @@ from provider_service import ProviderService
 from booking import Booking
 
 
+from storage import save_customers
+from storage import save_providers
+from storage import save_services
+from storage import save_provider_services
+from storage import save_bookings
+
+
 customers = []
 providers = []
 services = []
@@ -85,6 +92,7 @@ def register_customer():
             return
 
     customers.append(Customer(name, email, phone))
+    save_customers(customers)
     print("Customer registered successfully")
 
 
@@ -106,6 +114,9 @@ def register_provider():
             return
 
     providers.append(ServiceProvider(name, email, phone, location))
+
+    save_providers(providers)
+
     print("Provider registered successfully")
 
 
@@ -120,7 +131,10 @@ def add_service_category():
         return
 
     service = Service(name, description)
+
     admin.add_service_category(services, service)
+
+    save_services(services)
 
 
 # FIND CUSTOMER
@@ -185,6 +199,9 @@ def add_provider_service():
 
     if offering.price is not None:
         provider_services.append(offering)
+
+        save_provider_services(provider_services)
+
         print("Service offering added successfully")
 def view_available_services():
     if not provider_services:
@@ -229,7 +246,10 @@ def book_service():
         return
 
     booking = Booking(customer, offering, date)
+
     bookings.append(booking)
+
+    save_bookings(bookings)
 
     print("Booking created successfully")
 
@@ -267,6 +287,8 @@ def update_service_price():
     offering = provider.services[choice - 1]
 
     offering.price = new_price
+
+    save_provider_services(provider_services)
 
     print("Price updated successfully")
 
@@ -307,5 +329,8 @@ def update_booking_status():
         return
 
     booking.status = new_status
+
+    save_bookings(bookings)
+
 
     print("Booking status updated successfully")

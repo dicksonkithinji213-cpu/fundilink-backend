@@ -1,4 +1,9 @@
 import json
+from customer import Customer
+from provider import ServiceProvider
+from service import Service
+from provider_service import ProviderService
+from booking import Booking
 
 
 def save_customers(customers):
@@ -37,6 +42,20 @@ def save_services(services):
             "description": service.description
         })
 
+def save_provider_services(provider_services):
+    offering_data = []
+
+    for offering in provider_services:
+        offering_data.append({
+            "provider_email": offering.provider.email,
+            "service_name": offering.service.name,
+            "price": offering.price
+        })
+
+    with open("data/provider_services.json", "w") as file:
+        json.dump(offering_data, file, indent=4)
+
+        
     with open("data/services.json", "w") as file:
         json.dump(service_data, file, indent=4)
 
