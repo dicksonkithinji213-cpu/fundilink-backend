@@ -21,6 +21,18 @@ class Booking:
         else:
             print("Invalid booking status")
 
+    def display_info(self):
+        print(f"Customer: {self.customer.name}")
+        print(f"Provider: {self.provider.name}")
+        print(f"Service: {self.provider_service.service.name}")
+        print(f"Location: {self.provider.location}")
+        print(f"Date: {self.date}")
+        print(f"Price: KES {self.price}")
+        print(f"Status: {self.status}")
+
+    def __str__(self):
+        return f"{self.customer.name} - {self.provider_service.service.name} - {self.provider.name} - KES {self.price} - {self.status}"
+
 
     
 
