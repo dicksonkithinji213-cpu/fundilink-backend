@@ -2,9 +2,9 @@ from customer import Customer
 from provider import ServiceProvider
 from admin import Admin
 from service import Service
-from service import Service
 from provider_service import ProviderService
 from booking import Booking
+
 
 customers = []
 providers = []
@@ -15,48 +15,21 @@ bookings = []
 admin = Admin("Admin", "admin@fundilink.com", "0798765432")
 
 
+# MAIN MENU
+
 def main_menu():
     while True:
-        print("\n========== WELCOME TO FUNDILINK ==========")
-        print("1. Customer")
-        print("2. Service Provider")
-        print("3. Administrator")
-        print("4. View Available Services")
-        print("5. Exit")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
-            customer_menu()
-
-        elif choice == "2":
-            provider_menu()
-
-        elif choice == "3":
-            admin_menu()
-
-        elif choice == "4":
-            view_available_services()
-
-        elif choice == "5":
-            print("Thank you for using FundiLink")
-            break
-
-        else:
-            print("Invalid choice")
-
-
-def customer_menu():
-    while True:
-        print("\n========== CUSTOMER MENU ==========")
-        print("1. Register as a Customer")
-        print("2. View Available Services")
-        print("3. Search for Service Providers")
-        print("4. Book a Service")
-        print("5. View My Bookings")
-        print("6. Cancel a Booking")
-        print("7. Update Personal Information")
-        print("8. Return to Main Menu")
+        print("\n========== FUNDILINK ==========")
+        print("1. Register Customer")
+        print("2. Register Provider")
+        print("3. Add Service Category")
+        print("4. Add Service Offering")
+        print("5. View Available Services")
+        print("6. Book a Service")
+        print("7. View All Bookings")
+        print("8. Update Service Price")
+        print("9. Update Booking Status")
+        print("10. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -64,111 +37,43 @@ def customer_menu():
             register_customer()
 
         elif choice == "2":
-            view_available_services()
-
-        elif choice == "3":
-            search_providers()
-
-        elif choice == "4":
-            book_service()
-
-        elif choice == "5":
-            view_customer_bookings()
-
-        elif choice == "6":
-            cancel_booking()
-
-        elif choice == "7":
-            update_customer()
-
-        elif choice == "8":
-            break
-
-        else:
-            print("Invalid choice")
-
-
-
-def provider_menu():
-    while True:
-        print("\n========== SERVICE PROVIDER MENU ==========")
-        print("1. Register as a Service Provider")
-        print("2. Add a Service")
-        print("3. View My Services")
-        print("4. Update Service Price")
-        print("5. View Received Bookings")
-        print("6. Update Booking Status")
-        print("7. Update Personal Information")
-        print("8. Return to Main Menu")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
             register_provider()
 
-        elif choice == "2":
-            add_provider_service()
-
         elif choice == "3":
-            view_provider_services()
-
-        elif choice == "4":
-            update_service_price()
-
-        elif choice == "5":
-            view_provider_bookings()
-
-        elif choice == "6":
-            update_booking_status()
-
-        elif choice == "7":
-            update_provider()
-
-        elif choice == "8":
-            break
-
-        else:
-            print("Invalid choice")
-
-
-def admin_menu():
-    while True:
-        print("\n========== ADMINISTRATOR MENU ==========")
-        print("1. View All Customers")
-        print("2. View All Service Providers")
-        print("3. View All Service Categories")
-        print("4. View All Bookings")
-        print("5. Add Service Category")
-        print("6. Return to Main Menu")
-
-        choice = input("Enter your choice: ")
-
-        if choice == "1":
-            admin.view_customers(customers)
-
-        elif choice == "2":
-            admin.view_providers(providers)
-
-        elif choice == "3":
-            admin.view_services(services)
-
-        elif choice == "4":
-            admin.view_bookings(bookings)
-
-        elif choice == "5":
             add_service_category()
 
+        elif choice == "4":
+            add_provider_service()
+
+        elif choice == "5":
+            view_available_services()
+
         elif choice == "6":
+            book_service()
+
+        elif choice == "7":
+            admin.view_bookings(bookings)
+
+        elif choice == "8":
+            update_service_price()
+
+        elif choice == "9":
+            update_booking_status()
+
+        elif choice == "10":
+            print("Thank you for using FundiLink")
             break
 
         else:
             print("Invalid choice")
 
-    print("\n========== CUSTOMER REGISTRATION ==========")
 
-    name = input("Enter your name: ").strip()
-    email = input("Enter your email: ").strip().lower()
-    phone = input("Enter your phone number: ").strip()
+# CUSTOMER REGISTRATION
+
+def register_customer():
+    name = input("Enter name: ").strip()
+    email = input("Enter email: ").strip().lower()
+    phone = input("Enter phone: ").strip()
 
     if not name or not email or not phone:
         print("All fields are required")
@@ -176,22 +81,20 @@ def admin_menu():
 
     for customer in customers:
         if customer.email.lower() == email:
-            print("A customer with this email already exists")
+            print("Customer already exists")
             return
 
-    customer = Customer(name, email, phone)
+    customers.append(Customer(name, email, phone))
+    print("Customer registered successfully")
 
-    customers.append(customer)
 
-    print("registered successfully")
+# PROVIDER REGISTRATION
 
 def register_provider():
-    print("\n========== PROVIDER REGISTRATION ==========")
-
-    name = input("Enter your name: ").strip()
-    email = input("Enter your email: ").strip().lower()
-    phone = input("Enter your phone number: ").strip()
-    location = input("Enter your location: ").strip()
+    name = input("Enter name: ").strip()
+    email = input("Enter email: ").strip().lower()
+    phone = input("Enter phone: ").strip()
+    location = input("Enter location: ").strip()
 
     if not name or not email or not phone or not location:
         print("All fields are required")
@@ -199,26 +102,210 @@ def register_provider():
 
     for provider in providers:
         if provider.email.lower() == email:
-            print("A provider with this email already exists")
+            print("Provider already exists")
             return
 
-    provider = ServiceProvider(name, email, phone, location)
+    providers.append(ServiceProvider(name, email, phone, location))
+    print("Provider registered successfully")
 
-    providers.append(provider)
 
-    print("Service provider registered successfully")
-
+# ADD SERVICE CATEGORY
 
 def add_service_category():
-    print("\n========== ADD SERVICE CATEGORY ==========")
-
     name = input("Enter service name: ").strip()
-    description = input("Enter service description: ").strip()
+    description = input("Enter description: ").strip()
 
     if not name or not description:
         print("All fields are required")
         return
 
     service = Service(name, description)
-
     admin.add_service_category(services, service)
+
+
+# FIND CUSTOMER
+
+def find_customer():
+    email = input("Enter registered email: ").strip().lower()
+
+    for customer in customers:
+        if customer.email.lower() == email:
+            return customer
+
+    print("Customer not found")
+    return None
+
+
+# FIND PROVIDER
+
+def find_provider():
+    email = input("Enter registered email: ").strip().lower()
+
+    for provider in providers:
+        if provider.email.lower() == email:
+            return provider
+
+    print("Provider not found")
+    return None
+
+
+# ADD SERVICE OFFERING
+
+def add_provider_service():
+    provider = find_provider()
+
+    if provider is None:
+        return
+
+    if not services:
+        print("No service categories available")
+        return
+
+    for index, service in enumerate(services, start=1):
+        print(f"{index}. {service.name}")
+
+    try:
+        choice = int(input("Select service: "))
+        price = int(input("Enter price: "))
+    except ValueError:
+        print("Enter a valid number")
+        return
+
+    if choice < 1 or choice > len(services):
+        print("Invalid selection")
+        return
+
+    if price <= 0:
+        print("Invalid price")
+        return
+
+    service = services[choice - 1]
+
+    offering = ProviderService(provider, service, price)
+
+    if offering.price is not None:
+        provider_services.append(offering)
+        print("Service offering added successfully")
+def view_available_services():
+    if not provider_services:
+        print("No services available")
+        return
+
+    for offering in provider_services:
+        print(offering)
+
+def book_service():
+    customer = find_customer()
+
+    if customer is None:
+        return
+
+    if not provider_services:
+        print("No services available")
+        return
+
+    index = 1
+
+    for offering in provider_services:
+        print(f"{index}. {offering}")
+        index += 1
+
+    try:
+        choice = int(input("Select a service: "))
+    except ValueError:
+        print("Invalid selection")
+        return
+
+    if choice < 1 or choice > len(provider_services):
+        print("Invalid selection")
+        return
+
+    offering = provider_services[choice - 1]
+
+    date = input("Enter booking date: ").strip()
+
+    if not date:
+        print("Booking date is required")
+        return
+
+    booking = Booking(customer, offering, date)
+    bookings.append(booking)
+
+    print("Booking created successfully")
+
+def update_service_price():
+    provider = find_provider()
+
+    if provider is None:
+        return
+
+    if not provider.services:
+        print("You have no registered services")
+        return
+
+    index = 1
+
+    for offering in provider.services:
+        print(f"{index}. {offering}")
+        index += 1
+
+    try:
+        choice = int(input("Select service: "))
+        new_price = int(input("Enter new price: "))
+    except ValueError:
+        print("Enter a valid number")
+        return
+
+    if choice < 1 or choice > len(provider.services):
+        print("Invalid selection")
+        return
+
+    if new_price <= 0:
+        print("Invalid price")
+        return
+
+    offering = provider.services[choice - 1]
+
+    offering.price = new_price
+
+    print("Price updated successfully")
+
+def update_booking_status():
+    provider = find_provider()
+
+    if provider is None:
+        return
+
+    if not provider.bookings:
+        print("No bookings received")
+        return
+
+    index = 1
+
+    for booking in provider.bookings:
+        print(f"{index}. {booking}")
+        index += 1
+
+    try:
+        choice = int(input("Select booking: "))
+    except ValueError:
+        print("Invalid selection")
+        return
+
+    if choice < 1 or choice > len(provider.bookings):
+        print("Invalid selection")
+        return
+
+    booking = provider.bookings[choice - 1]
+
+    print("Available statuses: Pending, Confirmed, Completed, Cancelled")
+
+    new_status = input("Enter new status: ").strip().capitalize()
+
+    if new_status not in ["Pending", "Confirmed", "Completed", "Cancelled"]:
+        print("Invalid status")
+        return
+
+    booking.status = new_status
+
+    print("Booking status updated successfully")
