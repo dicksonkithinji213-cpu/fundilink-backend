@@ -4,6 +4,13 @@ class ProviderService:
         self.service = service
         self.__price = price #private(encapsulation)
 
+        for existing_service in self.provider.services:
+            if existing_service.service == self.service:
+                print("we already offer this service")
+                self.__price = None
+                return
+
+
         if price <= 0:
             print("invalid price")
             self.__price = None
