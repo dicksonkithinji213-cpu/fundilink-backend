@@ -1,0 +1,44 @@
+fundilink-backend/
+|
+|-- user.py
+|-- customer.py
+|-- provider.py
+|-- admin.py
+|-- service.py
+|-- booking.py
+|-- provider_service.py
+|
+|-- cli.py
+|-- storage.py
+|-- main.py
+|
+|-- data/
+|   |-- customers.json
+|   |-- providers.json
+|   |-- services.json
+|   |-- provider_services.json
+|   |-- bookings.json
+|
+|-- .gitignore
+|-- README.md
+
+
+One-to-many relationship	Customer → Bookings, Provider → Bookings
+Many-to-many relationship	Providers ↔ Services
+Inheritance	User → Customer, ServiceProvider, Admin
+Encapsulation	Service price and booking status
+CLI	Interactive menus
+User input	Python input()
+Create records	Registration and bookings
+Read records	View services, providers and bookings
+Update records	Prices, profiles and booking statuses
+Delete records	Optional
+Input validation	Conditions and try-except
+JSON serialization	Objects converted into dictionaries
+JSON persistence	Save and load JSON files
+Preserve relationships	Unique IDs and object reconstruction
+Separation of concerns	Classes, CLI, storage and main files
+Version control	Git and GitHub
+Minimum 20 commits	27 planned development milestones
+Branching	Feature branches
+Documentation	README.md and PROJECT_LOGIC.md
