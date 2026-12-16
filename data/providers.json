@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "name": "Peter",
+        "email": "peter@example.com",
+        "phone": "0704890690",
+        "location": "Nairobi"
+    },
+    {
+        "name": "David",
+        "email": "davidkam123@gmail.com",
+        "phone": "0700589585",
+        "location": "westlands"
+    }
+]

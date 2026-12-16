@@ -1,0 +1,10 @@
+[
+    {
+        "name": "Plumbing",
+        "description": "Water pipe repair"
+    },
+    {
+        "name": "Electrical",
+        "description": "Electrical installation and repair"
+    }
+]

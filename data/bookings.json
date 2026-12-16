@@ -1,1 +1,18 @@
-[]
+[
+    {
+        "customer_email": "james2123@gmail.com",
+        "provider_email": "peter@example.com",
+        "service_name": "Plumbing",
+        "date": "2026-12-20",
+        "price": 2000,
+        "status": "Pending"
+    },
+    {
+        "customer_email": "james2123@gmail.com",
+        "provider_email": "davidkam123@gmail.com",
+        "service_name": "Electrical",
+        "date": "2026-12-20",
+        "price": 2500,
+        "status": "Pending"
+    }
+]

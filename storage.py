@@ -42,6 +42,9 @@ def save_services(services):
             "description": service.description
         })
 
+    with open("data/services.json", "w") as file:
+        json.dump(service_data, file, indent=4)
+
 def save_provider_services(provider_services):
     offering_data = []
 
@@ -54,10 +57,6 @@ def save_provider_services(provider_services):
 
     with open("data/provider_services.json", "w") as file:
         json.dump(offering_data, file, indent=4)
-
-        
-    with open("data/services.json", "w") as file:
-        json.dump(service_data, file, indent=4)
 
 def save_bookings(bookings):
     booking_data = []
@@ -106,7 +105,12 @@ def load_providers(providers):
 
 def load_services(services):
     with open("data/services.json", "r") as file:
-        service_data = json.load(file)
+        content = file.read()
+
+    if not content.strip():
+        return
+
+    service_data = json.loads(content)
 
     for data in service_data:
         service = Service(

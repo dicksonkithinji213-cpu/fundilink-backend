@@ -1,3 +1,4 @@
+from storage import save_services
 from customer import Customer
 from provider import ServiceProvider
 from admin import Admin
@@ -36,7 +37,11 @@ def main_menu():
         print("7. View All Bookings")
         print("8. Update Service Price")
         print("9. Update Booking Status")
-        print("10. Exit")
+        print("10. View Customer Bookings")
+        print("11. View Provider Services")
+        print("12. View Providers by Service")
+        print("13. Exit")
+
 
         choice = input("Enter your choice: ")
 
@@ -66,14 +71,17 @@ def main_menu():
 
         elif choice == "9":
             update_booking_status()
-
         elif choice == "10":
-            print("Thank you for using FundiLink")
+            show_customer_bookings()
+
+        elif choice == "11":
+            show_provider_services()
+
+        elif choice == "12":
+            show_service_providers()
+
+        elif choice == "13":
             break
-
-        else:
-            print("Invalid choice")
-
 
 # CUSTOMER REGISTRATION
 
@@ -130,11 +138,18 @@ def add_service_category():
         print("All fields are required")
         return
 
+    for service in services:
+        if service.name.lower() == name.lower():
+            print("Service already exists")
+            return
+
     service = Service(name, description)
 
-    admin.add_service_category(services, service)
+    services.append(service)
 
     save_services(services)
+
+    print("Service category added successfully")
 
 
 # FIND CUSTOMER
@@ -334,3 +349,33 @@ def update_booking_status():
 
 
     print("Booking status updated successfully")
+
+def show_customer_bookings():
+    customer = find_customer()
+
+    if customer is None:
+        return
+
+    if not customer.bookings:
+        print("No bookings available")
+        return
+
+    print(f"Customer: {customer.name}")
+
+    for booking in customer.bookings:
+        print(booking)
+
+def show_provider_services():
+    provider = find_provider()
+
+    if provider is None:
+        return
+
+    provider.display_services()
+
+def show_service_providers():
+    for service in services:
+        print(f"\nService: {service.name}")
+
+        for offering in service.providers:
+            print(offering.provider.name)
